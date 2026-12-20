@@ -40,9 +40,8 @@ document.addEventListener("click", (event) => {
 });
 
 function updateFloatingBook() {
-  const contactIsVisible = contactSection
-    ? contactSection.getBoundingClientRect().top < window.innerHeight * 0.82
-    : false;
+  const bounds = contactSection?.getBoundingClientRect();
+  const contactIsVisible = bounds && bounds.top < window.innerHeight * 0.82 && bounds.bottom > 0;
   const shouldShow = window.scrollY > 520 && !contactIsVisible;
   document.body.classList.toggle("show-floating", shouldShow);
 }
