@@ -4,7 +4,7 @@
     {
       "label": "Run Qadeer Coffee test site",
       "type": "shell",
-      "command": "python3 -m http.server 4174 --directory \"${workspaceFolder}\"",
+      "command": "python3 scripts/build_site.py && python3 -m http.server 4174 --directory \"${workspaceFolder}/_site\"",
       "problemMatcher": [],
       "presentation": {
         "reveal": "always",

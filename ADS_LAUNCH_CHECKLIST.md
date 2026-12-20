@@ -96,16 +96,16 @@ Once those are provided, add:
 
 Google Search ads:
 
-- Wedding coffee catering: `https://qadeercoffee.co/wedding-coffee-catering-nj-nyc-pa.html`
-- Corporate coffee catering: `https://qadeercoffee.co/corporate-coffee-catering-nyc-nj-pa.html`
-- Conference coffee catering: `https://qadeercoffee.co/conference-coffee-catering-trade-shows.html`
-- General mobile coffee cart: `https://qadeercoffee.co/coffee-catering-services.html`
+- Wedding coffee catering: `https://qadeercoffee.co/wedding-coffee-catering/`
+- Corporate coffee catering: `https://qadeercoffee.co/corporate-coffee-catering/`
+- Conference coffee catering: `https://qadeercoffee.co/conference-coffee-catering/`
+- General mobile coffee cart: `https://qadeercoffee.co/coffee-catering-services/`
 
 Meta and Instagram ads:
 
-- Wedding visuals: `https://qadeercoffee.co/wedding-coffee-catering-nj-nyc-pa.html`
-- Corporate/event visuals: `https://qadeercoffee.co/corporate-coffee-catering-nyc-nj-pa.html`
-- Trade show/conference visuals: `https://qadeercoffee.co/conference-coffee-catering-trade-shows.html`
+- Wedding visuals: `https://qadeercoffee.co/wedding-coffee-catering/`
+- Corporate/event visuals: `https://qadeercoffee.co/corporate-coffee-catering/`
+- Trade show/conference visuals: `https://qadeercoffee.co/conference-coffee-catering/`
 
 ## 7. Assets still worth adding
 
