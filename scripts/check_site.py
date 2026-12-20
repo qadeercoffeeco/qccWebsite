@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 import json
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
-from build_site import OUTPUT, ROUTES
+from build_site import OUTPUT, ROUTES, NEW_PAGES
 
 
 class Page(HTMLParser):
@@ -60,15 +60,19 @@ def check():
             elif url.fragment and destination in pages and unquote(url.fragment) not in pages[destination].ids:
                 errors.append(f"{path.relative_to(OUTPUT)}: missing fragment {reference}")
 
-    for legacy, route in ROUTES.items():
+    routes = {**ROUTES, **NEW_PAGES}
+    for legacy, route in routes.items():
         target = OUTPUT / route.strip("/") / "index.html"
         expected = "https://qadeercoffee.co" + route
         assert pages[target].canonical == expected, f"Incorrect canonical for {route}"
+        if legacy in NEW_PAGES:
+            assert not (OUTPUT / legacy).exists()
+            continue
         assert pages[OUTPUT / legacy].canonical == expected
         assert pages[OUTPUT / legacy].refresh == "0;url=" + route
 
     locations = {node.text for node in ET.parse(OUTPUT / "sitemap.xml").findall(".//{*}loc")}
-    expected = {"https://qadeercoffee.co/"} | {"https://qadeercoffee.co" + route for route in ROUTES.values()}
+    expected = {"https://qadeercoffee.co/"} | {"https://qadeercoffee.co" + route for route in routes.values()}
     assert locations == expected, "Sitemap must contain exactly the canonical public pages"
     assert pages[OUTPUT / "index.html"].canonical == "https://qadeercoffee.co/"
     if errors:
