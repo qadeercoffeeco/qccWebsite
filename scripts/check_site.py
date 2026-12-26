@@ -2,6 +2,7 @@
 
 from html.parser import HTMLParser
 import json
+import re
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 from build_site import OUTPUT, ROUTES, NEW_PAGES
@@ -16,7 +17,9 @@ class Page(HTMLParser):
         self.refresh = None
         self.structured = False
         self.data = []
-        self.feed(path.read_text(encoding="utf-8"))
+        self.offers = {}
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -39,12 +42,37 @@ class Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "script" and self.structured:
-            json.loads("".join(self.data))
+            data = json.loads("".join(self.data))
+            if isinstance(data, dict):
+                for offer in data.get("hasOfferCatalog", {}).get("itemListElement", []):
+                    self.offers[offer["itemOffered"]["name"]] = offer["priceSpecification"]["minPrice"]
             self.structured = False
+
+
+def check_pricing(pages):
+    # All event types use the same starting rates, including wedding and corporate.
+    base, full = "900", "1000"
+    full_name = "Full service espresso, matcha and mocktail bar"
+    offers = pages[OUTPUT / "index.html"].offers
+    assert offers.get(full_name) == full, "Check full-service structured pricing"
+    for name in ("Mobile coffee cart catering", "Mobile matcha bar",
+                 "Wedding and private event beverage catering", "Corporate and popup beverage service"):
+        assert offers.get(name) == base, f"Check structured pricing for {name}"
+    for name, price in offers.items():
+        assert price == (full if name == full_name else base), name
+    expected = {"Espresso": base, "Matcha": base, "Full service": full}
+    for path, page in pages.items():
+        if "q-hero" not in page.source:
+            continue
+        assert f"Packages from ${base}" in page.source, f"Check starting price on {path}"
+        rates = re.findall(r"<summary>([^<]+)<span>From [$]([0-9,]+)</span>", page.source)
+        actual = {name: price.replace(",", "") for name, price in rates}
+        assert actual == expected, f"Check package prices on {path}: {actual}"
 
 
 def check():
     pages = {path: Page(path) for path in OUTPUT.rglob("*.html")}
+    check_pricing(pages)
     errors = []
     for path, page in pages.items():
         source_url = "https://qadeercoffee.co/" + path.relative_to(OUTPUT).as_posix()
