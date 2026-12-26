@@ -2879,3 +2879,118 @@ body:not(.show-floating) .floating-book, .menu-open .floating-book { visibility:
   .q-rates summary span { font-size:13px; }
   .q-rates > p { margin-top:15px; }
 }
+
+/* Shared event pages */
+.q-intro small a { text-decoration:underline; text-underline-offset:3px; }
+.portfolio-heading, .conference-feature {
+  display:grid;
+  grid-template-columns:1.14fr 1fr;
+  align-items:end;
+  gap:7%;
+}
+.portfolio-heading > p, .conference-feature p:not(.q-tag), .event-ribbon p:last-child {
+  font-size:clamp(17px,1.3vw,21px);
+  line-height:1.6;
+  margin:0;
+}
+.portfolio-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.6vw,40px);
+  margin-top:clamp(28px,4vw,56px);
+}
+.portfolio-grid figure { margin:0; }
+.portfolio-grid img, .conference-feature img {
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  border-radius:5px;
+}
+.portfolio-grid img[src*="wedding-card"] { object-position:50% 69%; }
+.portfolio-grid img[src*="anthro"] { object-position:50% 64%; }
+.portfolio-grid img[src*="googlecup"] { object-position:50% 50%; aspect-ratio:4/5; }
+.portfolio-grid figcaption p { margin:0; line-height:1.6; }
+.portfolio-grid .q-link { display:inline-block; }
+.portfolio-grid .q-link:hover, .event-ribbon a:hover { text-decoration-thickness:2px; }
+.event-ribbon {
+  display:grid;
+  grid-template-columns:1fr 3fr;
+  align-items:baseline;
+  gap:5%;
+  padding:clamp(30px,4vw,64px) max(5vw, (100vw - 1240px)/2);
+  background:var(--blue);
+}
+.event-ribbon .q-tag { margin:0; }
+.q-wedding ~ .event-ribbon { background:var(--peach); }
+.q-private ~ .event-ribbon { background:#eee6cc; }
+.guest-note {
+  text-align:center;
+  background:var(--green);
+  color:var(--cream);
+  margin:0;
+  padding:clamp(42px,5vw,80px) 6vw;
+}
+.guest-note blockquote {
+  max-width:38ch;
+  margin:0 auto 22px;
+  font:italic 400 clamp(28px,3vw,48px)/1.18 var(--display);
+  text-wrap:balance;
+  letter-spacing:-.025em;
+}
+.guest-note figcaption { font-size:14px; }
+.guest-note a { text-decoration:underline; text-underline-offset:4px; }
+.conference-feature { align-items:center; }
+.conference-feature h2 { margin-bottom:24px; }
+.conference-feature img { aspect-ratio:1; }
+.event-numbers {
+  display:flex;
+  gap:clamp(20px,4vw,64px);
+  margin:32px 0 0;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.event-numbers div { display:flex; flex-direction:column-reverse; }
+.event-numbers dt { font-size:14px; }
+.event-numbers dd { margin:0; font:400 clamp(39px,4vw,68px)/1.12 var(--display); }
+.contact-section { background:var(--blue); }
+.contact-heading .eyebrow { margin-bottom:16px; font-size:12px; }
+.contact-heading h2 { font:400 clamp(37px,4vw,64px)/1.05 var(--display); letter-spacing:-.04em; }
+#faq .faq-list { gap:0; border-top:1px solid var(--line); }
+#faq details {
+  padding:0;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  box-shadow:none;
+}
+#faq summary {
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:20px 0;
+  font-weight:600;
+  font-size:clamp(16px,1.35vw,21px);
+}
+#faq summary::-webkit-details-marker { display:none; }
+#faq summary::after { content:"+"; font:300 26px/1 system-ui; }
+#faq details[open] summary::after { content:"−"; }
+#faq details p { max-width:72ch; margin:0 0 22px; line-height:1.65; }
+main .seo-hero { background:var(--blue); }
+main .seo-hero h1 { font:400 clamp(40px,5vw,78px)/1.04 var(--display); letter-spacing:-.04em; }
+@media (max-width:760px) {
+  .portfolio-heading, .event-ribbon, .conference-feature { grid-template-columns:1fr; gap:18px; }
+  .portfolio-grid { grid-template-columns:1fr; gap:26px; }
+  .portfolio-grid figure { display:grid; grid-template-columns: 39% 1fr; gap:18px; align-items:center; }
+  .portfolio-grid figure:first-child { display:block; }
+  .portfolio-grid figure:first-child img { aspect-ratio:5/4; }
+  .portfolio-grid figure:first-child h3 { margin-top:18px; }
+  .portfolio-grid h3 { font-size:clamp(24px,5.6vw,32px); margin:0 0 8px; }
+  .portfolio-grid figcaption p { font-size:15px; line-height:1.5; }
+  .portfolio-grid figure:not(:first-child) img { min-height:175px; }
+  .conference-feature img { aspect-ratio:5/4; margin-top:10px; }
+  .event-numbers { justify-content:space-between; }
+  .event-numbers dt { font-size:13px; }
+}
