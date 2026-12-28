@@ -8,6 +8,10 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
+NEW_PAGES = {
+    "brand-activations.html": "/brand-activations/",
+    "private-event-coffee-catering.html": "/private-event-coffee-catering/",
+}
 ROUTES = {
     "coffee-catering-services.html": "/coffee-catering-services/",
     "wedding-coffee-catering-nj-nyc-pa.html": "/wedding-coffee-catering/",
@@ -40,7 +44,7 @@ def redirect_page(target):
 
 
 def build():
-    expected = set(ROUTES) | {"index.html", "thank-you.html"}
+    expected = set(ROUTES) | set(NEW_PAGES) | {"index.html", "thank-you.html"}
     actual = {path.name for path in ROOT.glob("*.html")}
     if actual != expected:
         raise ValueError(f"Update ROUTES for changed HTML pages: {actual ^ expected}")
@@ -56,12 +60,13 @@ def build():
             shutil.copy2(source, OUTPUT / source.name)
     shutil.copytree(ROOT / "assets", OUTPUT / "assets")
 
-    for source, route in ROUTES.items():
+    for source, route in {**ROUTES, **NEW_PAGES}.items():
         destination = OUTPUT / route.strip("/") / "index.html"
         destination.parent.mkdir(parents=True)
         shutil.copy2(ROOT / source, destination)
-        (OUTPUT / source).write_text(redirect_page(route), encoding="utf-8")
-    print(f"Built homepage, {len(ROUTES)} clean routes, legacy redirects, and thank-you endpoint.")
+        if source in ROUTES:
+            (OUTPUT / source).write_text(redirect_page(route), encoding="utf-8")
+    print(f"Built homepage, {len(ROUTES) + len(NEW_PAGES)} clean routes, legacy redirects, and thank-you endpoint.")
 
 
 if __name__ == "__main__":
